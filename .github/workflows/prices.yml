@@ -1,0 +1,48 @@
+name: Daily prices
+
+# Updates prices.json at the site root once a day for the Goldstash app.
+# 02:45 UTC = 10:45 Taiwan time, Monday to Saturday (no gold trading between Saturday and Sunday morning in Taiwan).
+on:
+  schedule:
+    - cron: "45 2 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Skip the jump checks (only after confirming a real large move)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Update prices.json
+        run: |
+          python3 prices-tools/update_prices.py --file prices.json --seed prices-tools/seed.json \
+            ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git commit -q -m "Update prices.json ($(TZ=Asia/Taipei date +%F))"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
