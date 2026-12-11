@@ -165,7 +165,8 @@
         '<div class="chips" role="group" aria-label="' + esc(S['依人']) + '">' + [['all', S['全部']]].concat(people).map(function (x) {
           return '<button type="button" class="chip" data-who="' + x[0] + '">' + (x[2] ? '<i style="background:' + x[2] + '"></i>' : '') + esc(x[1]) + '</button>'; }).join('') + '</div>' +
         '<p class="sec">' + esc(S['依人']) + '</p><ul class="people" data-people></ul>' +
-        '<div class="tray-pick"><span>' + esc(X.tray) + '</span><button type="button" data-tray="green" aria-label="' + esc(S['綠絨布']) + '"><i></i>' + esc(S['綠絨布']) + '</button><button type="button" data-tray="wine" aria-label="' + esc(S['酒紅絨布']) + '"><i></i>' + esc(S['酒紅絨布']) + '</button></div>';
+        '<div class="tray-pick"><span>' + esc(X.tray) + '</span>' + [['green', S['綠絨布']], ['wine', S['酒紅絨布']], ['relief', S['金色浮雕']], ['mascot', S['貔貅']]].map(function (t) {
+          return '<button type="button" data-tray="' + t[0] + '" aria-label="' + esc(t[1]) + '"><i></i>' + esc(t[1]) + '</button>'; }).join('') + '</div>';
       el.querySelector('.eye').addEventListener('click', function () { st.mask = !st.mask; this.setAttribute('aria-pressed', st.mask); renderAll(); });
       el.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { st.who = b.dataset.who; renderOverview(); }); });
       el.querySelectorAll('.tray-pick button').forEach(function (b) { b.addEventListener('click', function () { st.tray = b.dataset.tray; app.dataset.tray = st.tray; renderOverview(); }); });

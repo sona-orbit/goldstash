@@ -256,8 +256,8 @@ p,li,dd{text-wrap:pretty}
 .play.offline .app{display:none}
 
 .app{--tray:#1F3A30;width:min(100%,25rem);justify-self:center;background:var(--page);color:var(--ink);border-radius:2.25rem;border:1px solid var(--line);box-shadow:var(--shadow),0 30px 60px -24px rgba(10,20,17,.35);overflow:hidden;font-size:15px;line-height:1.45}
-.app[data-tray=wine]{--tray:#4A1F24}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .app{--tray:#0A1411}:root:not([data-theme="light"]) .app[data-tray=wine]{--tray:#1A0C0E}}
+.app[data-tray=wine]{--tray:#4A1F24}.app[data-tray=relief]{--tray:#262321}.app[data-tray=mascot]{--tray:#6B4A35}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .app{--tray:#0A1411}:root:not([data-theme="light"]) .app[data-tray=wine]{--tray:#1A0C0E}:root:not([data-theme="light"]) .app[data-tray=relief]{--tray:#0C0B0A}:root:not([data-theme="light"]) .app[data-tray=mascot]{--tray:#2A1D15}}
 .app-body{height:min(42rem,80vh);overflow:auto;overscroll-behavior:contain;padding:1.25rem 1.25rem 1.5rem;scrollbar-width:thin}
 .app button{font:inherit;color:inherit;cursor:pointer}
 .pane:not([hidden]){animation:pane-in .45s cubic-bezier(.2,.7,.2,1)}
@@ -321,7 +321,7 @@ p,li,dd{text-wrap:pretty}
 .people b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
 .tray-pick{margin-top:1.25rem;padding-top:1rem;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--soft)}
 .tray-pick span{width:100%}
-.tray-pick button[data-tray=green] i{background:#1F3A30}.tray-pick button[data-tray=wine] i{background:#4A1F24}
+.tray-pick button[data-tray=green] i{background:#1F3A30}.tray-pick button[data-tray=wine] i{background:#4A1F24}.tray-pick button[data-tray=relief] i{background:#262321}.tray-pick button[data-tray=mascot] i{background:#6B4A35}
 .tray-pick button i{width:12px;height:12px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
 .pp-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--ink)}
 .pp-two.one{grid-template-columns:1fr}
